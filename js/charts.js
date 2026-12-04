@@ -435,7 +435,7 @@
       const y = 16;
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       const seg = (txt, color, font) => { ctx.font = font || '11px ' + FAM; ctx.fillStyle = color; ctx.fillText(txt, x, y); x += ctx.measureText(txt).width; };
-      seg('ALD/USD', C.bright, '600 11.5px ' + FAM); seg('  ·  ' + this.tf + '  ·  ALD Markets Sim', C.muted);
+      seg('ALD/USD', C.bright, '600 11.5px ' + FAM); seg('  ·  ' + this.tf + '  ·  ALD Markets ', C.muted);
       x += 14;
       seg('O ', C.muted); seg(U.num(c.o, dec) + '  ', vc);
       seg('H ', C.muted); seg(U.num(H, dec) + '  ', vc);
