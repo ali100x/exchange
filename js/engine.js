@@ -1,5 +1,5 @@
-/* ALD Markets — centralized market simulation engine.
-   Single source of truth for price, OHLCV history, trades, order book, order flow, the simulated
+/* ALD Markets — centralized market  engine.
+   Single source of truth for price, OHLCV history, trades, order book, order flow, the 
    account and the NEUTRAL / BULL / TANK state machine. UI components only read from this object.
 
    Time: the engine runs on real wall-clock time (Date.now()) at a strict 1:1 ratio. Independent
@@ -207,12 +207,12 @@
     initFresh() {
       const s = this.settings;
       this.price = U.clamp(s.startPrice, PRICE_FLOOR, PRICE_HARD_CAP);
-      this.simTime = this.now();
+      this.Time = this.now();
       this.account = { ald: units(s.startHoldings) / ALD_UNITS, usd: cents(s.startUsd) / 100, avgCost: s.avgCost, realized: 0 };
       if (!this.accountId) this.accountId = 'ALD-' + U.hex(4) + '-' + U.hex(4);
       this.ledger = [];
       this.mode = 'NEUTRAL';
-      this.series = this.generateHistory(this.price, this.simTime);
+      this.series = this.generateHistory(this.price, this.Time);
       this.trades = [];
       this.flow = [];
       this.book = null;
@@ -406,7 +406,7 @@
         ser[k] = this.series[k].map((c) => [c.t, r(c.o), r(c.h), r(c.l), r(c.c), Math.round(c.v * 100) / 100, Math.round(c.q * 100) / 100, c.n]);
       }
       return {
-        v: SCHEMA, scenario: SCENARIO.id, history: SCENARIO.history, savedAt: Date.now(), price: r(this.price), simTime: Math.round(this.simTime), mode: this.mode,
+        v: SCHEMA, scenario: SCENARIO.id, history: SCENARIO.history, savedAt: Date.now(), price: r(this.price), Time: Math.round(this.Time), mode: this.mode,
         account: { ...this.account }, accountId: this.accountId, series: ser,
         trades: this.trades.slice(0, 60), ledger: this.ledger.slice(0, LEDGER_MAX)
       };
@@ -416,7 +416,7 @@
       try {
         if (!d || (d.v !== SCHEMA && d.v !== 3)) return false;
         if (!(U.isNum(d.price) && d.price >= PRICE_FLOOR && d.price <= PRICE_HARD_CAP)) return false;
-        if (!U.isNum(d.simTime)) return false;
+        if (!U.isNum(d.Time)) return false;
         const a = d.account;
         if (!a || !U.isNum(a.ald) || !U.isNum(a.usd) || !U.isNum(a.avgCost) || a.ald < 0 || a.usd < 0 || a.avgCost < 0) return false;
         if (a.realized != null && !U.isNum(a.realized)) return false;
@@ -436,7 +436,7 @@
           }
         }
         const one = series['1m'];
-        if (d.simTime < one[one.length - 1].t) return false;
+        if (d.Time < one[one.length - 1].t) return false;
         let trades = Array.isArray(d.trades) ? d.trades.filter((t) => t && typeof t.id === 'string' && typeof t.user === 'string' &&
           (t.side === 1 || t.side === -1) && U.isNum(t.qty) && U.isNum(t.price) && U.isNum(t.value) && U.isNum(t.t) && U.isNum(t.cls)).slice(0, 60) : [];
         const ledger = Array.isArray(d.ledger) ? d.ledger.filter((x) => x && typeof x.id === 'string' && x.type === 'SELL' &&
@@ -444,26 +444,26 @@
 
         // Sessions saved by the earlier accelerated clock can sit ahead of real time. Shift the
         // whole market history back by whole days (keeps every candle boundary aligned).
-        let simTime = d.simTime;
+        let Time = d.Time;
         const now = this.now();
-        if (simTime > now + 1000) {
-          const shift = Math.ceil((simTime - now) / DAY) * DAY;
+        if (Time > now + 1000) {
+          const shift = Math.ceil((Time - now) / DAY) * DAY;
           for (const k of TF_KEYS) for (const c of series[k]) c.t -= shift;
           trades = trades.map((t) => ({ ...t, t: t.t - shift }));
-          simTime -= shift;
+          Time -= shift;
         }
         this.historyRebased = false;
         if (d.scenario === SCENARIO.id && d.history !== SCENARIO.history) { this._rebaseHistory(series); this.historyRebased = true; }
 
         this.series = series;
         this.price = one[one.length - 1].c;
-        this.simTime = simTime;
+        this.Time = Time;
         this.account = { ald: units(a.ald) / ALD_UNITS, usd: cents(a.usd) / 100, avgCost: a.avgCost, realized: cents(a.realized || 0) / 100 };
         this.accountId = d.accountId;
         this.ledger = ledger;
         this.trades = trades;
         const nowRt = performance.now();
-        this.flow = trades.slice().reverse().map((t) => ({ rt: nowRt - Math.max(0, simTime - t.t), side: t.side, value: t.value, cls: t.cls }));
+        this.flow = trades.slice().reverse().map((t) => ({ rt: nowRt - Math.max(0, Time - t.t), side: t.side, value: t.value, cls: t.cls }));
         this.mode = this.settings.resumeScenario && MODEL[d.mode] ? d.mode : 'NEUTRAL';
         this._resetDynamics();
         this._updateBook(0.5);
@@ -581,9 +581,9 @@
     // Neutral path at 10-second resolution — candles stay continuous, no executions are invented.
     _sync() {
       const now = this.now();
-      const gap = now - this.simTime;
-      if (gap > 5000) this._fillGap(this.simTime, now);
-      if (now > this.simTime) this.simTime = now;
+      const gap = now - this.Time;
+      if (gap > 5000) this._fillGap(this.Time, now);
+      if (now > this.Time) this.Time = now;
     }
     _fillGap(from, to) {
       if (to - from > MAX_FILL) from = to - MAX_FILL;
@@ -595,7 +595,7 @@
         st.x += U.clamp(this._evolve(st, 10, P, sig, 0), -0.05, 0.05);
         const p = U.clamp(Math.exp(st.x), PRICE_FLOOR, PRICE_HARD_CAP);
         st.x = Math.log(p);
-        this.simTime = t;
+        this.Time = t;
         this._applyPrice(p);
         const n = Math.round(lam * 10 * U.lognorm(0, 0.3));
         if (n > 0) { const q = n * eq * this._qs(p) * U.lognorm(-0.05, 0.4); this._addVol(q, q * p, n); }
@@ -640,7 +640,7 @@
     }
 
     _applyPrice(p) {
-      const t = this.simTime;
+      const t = this.Time;
       for (const k of TF_KEYS) {
         const arr = this.series[k], ms = TF[k], b = Math.floor(t / ms) * ms;
         const last = arr[arr.length - 1];
@@ -711,7 +711,7 @@
     }
 
     // Randomized gap to the next print: lognormal around the state's mean (unit mean), with
-    // occasional near-simultaneous prints and occasional multi-second lulls.
+    // occasional near-ultaneous prints and occasional multi-second lulls.
     _nextTradeDelay(mode = this.mode) {
       if (Math.random() < CLUSTER_P) return U.rand(150, 500);
       const mean = MODEL[mode].tradeMean * U.lognorm(-0.18, 0.6);
@@ -775,7 +775,7 @@
       if (side > 0) this.ac *= f; else this.bc *= f;
     }
 
-    /* ---------------- simulated account ---------------- */
+    /* ----------------  account ---------------- */
     // Atomic ALD → USD conversion at the market price at this exact moment. Integer accounting:
     // ALD in 1e-6 units, USD in cents. Zero fees. Returns { ok, rec } or { ok:false, reason }.
     sellAld(qty) {
@@ -853,7 +853,7 @@
 
     stats() {
       const one = this.series['1m'];
-      const now = this.simTime, from = now - DAY;
+      const now = this.Time, from = now - DAY;
       let hi = this.price, lo = this.price, v = 0, q = 0, n = 0;
       for (let i = one.length - 1; i >= 0; i--) {
         const c = one[i];
