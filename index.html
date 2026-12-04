@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALD Markets — AldoCoin Market</title>
+<meta name="description" content="ALD Markets: a market, cryptocurrency market terminal for AldoCoin (ALD). Real assets, accounts and exchanges.">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9D6A6"/><stop offset="1" stop-color="#B48F55"/>
+    </linearGradient>
+    <symbol id="ald-mark" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="15" fill="#141A23" stroke="url(#gGold)" stroke-width="1.1"/>
+      <circle cx="16" cy="16" r="12.4" fill="none" stroke="#C8A96A" stroke-opacity=".18" stroke-width=".8"/>
+      <path d="M9.4 23.4 16 8.4 22.6 23.4" fill="none" stroke="url(#gGold)" stroke-width="2.3" stroke-linejoin="miter"/>
+      <path d="M11.9 18.3h2.3M17.8 18.3h2.3" stroke="url(#gGold)" stroke-width="1.5"/>
+      <rect x="14.9" y="17.2" width="2.2" height="2.2" transform="rotate(45 16 18.3)" fill="#E3CC98"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1"/><path d="M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></symbol>
+    <symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-candles" viewBox="0 0 24 24"><path d="M7 3v18M17 3v18"/><rect x="4.5" y="7" width="5" height="8" rx=".5"/><rect x="14.5" y="9" width="5" height="7" rx=".5"/></symbol>
+    <symbol id="i-line" viewBox="0 0 24 24"><path d="M3 17l5.5-5.5 4 3.5L21 6.5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-live" viewBox="0 0 24 24"><path d="M4 12h12M11 6l6 6-6 6M20 5v14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <!-- ============================ NAVIGATION ============================ -->
+  <header class="nav">
+    <div class="brand">
+      <svg class="brand-mark" width="24" height="24" aria-hidden="true"><use href="#ald-mark"/></svg>
+      <span class="brand-word"><b>ALD</b> Markets</span>
+    </div>
+    <nav class="nav-tabs" role="tablist" aria-label="Workspace">
+      <button class="nav-tab is-active" role="tab" aria-selected="true" data-view="trade">Trade</button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="portfolio">Portfolio</button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="markets">Markets</button>
+    </nav>
+    <div class="sim-badge" title="Every price, balance, trader and trade on this page is made locally by the trading market">
+      <span class="sim-dot"></span>MARKET<span class="sim-badge-sub"></span>
+    </div>
+    <div class="nav-spacer"></div>
+    <div class="activity" title="Market activity — executions per minute">
+      <span class="act-bars" id="act-bars" data-act="2"><i></i><i></i><i></i><i></i></span>
+      <span class="act-label">Activity <b data-k="activity">Normal</b></span>
+      <span class="act-sub" data-k="tpm">—</span>
+    </div>
+    <div class="clock" title="Market clock — runs in real time (your local time)">
+      <span class="clock-time" data-k="clock">--:--:--</span>
+      <span class="clock-meta"><span data-k="clockDate">—</span> · Real time</span>
+    </div>
+    <div class="nav-icons">
+      <button class="icon-btn" id="btn-help" aria-label="Market controls and keyboard shortcuts" title="Market controls"><svg class="i"><use href="#i-kbd"/></svg></button>
+      <button class="icon-btn" id="btn-settings" aria-label="Market settings" title="Market settings"><svg class="i"><use href="#i-gear"/></svg></button>
+      <button class="icon-btn" id="btn-fs" aria-label="Enter full screen" title="Full screen"><svg class="i"><use href="#i-max"/></svg></button>
+      <button class="avatar" id="btn-account" aria-label="Anonymous Market account" aria-haspopup="dialog" aria-expanded="false" title="Anonymous account"><svg class="i"><use href="#i-user"/></svg></button>
+    </div>
+  </header>
+
+  <main class="views">
+    <!-- ============================ TRADE VIEW ============================ -->
+    <section class="view is-active" id="view-trade" data-view="trade" aria-label="Trading terminal">
+      <div class="tgrid">
+        <div class="mh panel">
+          <div class="mh-id">
+            <svg class="coin" width="32" height="32" aria-hidden="true"><use href="#ald-mark"/></svg>
+            <div>
+              <div class="mh-name">AldoCoin <span class="mh-tk">ALD</span></div>
+              <div class="mh-pair">ALD/USD <span class="pill">SPOT · SIM</span></div>
+            </div>
+          </div>
+          <div class="mh-price">
+            <div class="mh-last" data-k="priceHdr">$—</div>
+            <div class="mh-chg"><span data-k="chg24Abs">—</span><span class="chg-pill" data-k="chg24">—</span><span class="muted">24h</span></div>
+          </div>
+          <dl class="mh-stats">
+            <div><dt>24h High</dt><dd data-k="high24">—</dd></div>
+            <div><dt>24h Low</dt><dd data-k="low24">—</dd></div>
+            <div class="xl"><dt>24h Range</dt><dd><span class="range"><span class="range-mark" id="range-mark"></span></span></dd></div>
+            <div><dt>24h Volume</dt><dd data-k="vol24c">—</dd></div>
+            <div class="xl"><dt>24h Volume (ALD)</dt><dd data-k="vol24AldC">—</dd></div>
+            <div><dt>Market Cap</dt><dd data-k="mcapC">—</dd></div>
+            <div><dt>Circulating Supply</dt><dd data-k="supplyC">—</dd></div>
+          </dl>
+        </div>
+
+        <div class="pf panel" aria-label="Account overview">
+          <div class="pf-top">
+            <span class="cap">Total Portfolio Value</span>
+            <button class="eye" data-eye aria-pressed="false" aria-label="Hide balances" title="Hide balances"><svg class="i"><use href="#i-eye"/></svg></button>
+            <span class="pf-acct" title="Anonymous account"><span class="xl">Anonymous · </span><span data-k="acctId">—</span></span>
+          </div>
+          <div class="pf-row">
+            <div class="pf-value ticker" data-ticker="pfValue">$—</div>
+            <button class="btn-sell" data-sell title="Convert AldoCoin into  USD cash">Sell ALD</button>
+          </div>
+          <div class="pf-pnl">
+            <span data-k="pnl" data-private data-mask="$••••••">—</span>
+            <span data-k="pnlPctP" data-private data-mask="(••••%)">—</span>
+            <span class="muted">Unrealized</span>
+            <span class="dot-sep"></span>
+            <span class="muted">24h</span>
+            <span data-k="pf24" data-private data-mask="$••••••">—</span>
+          </div>
+          <div class="pf-alloc" title="Allocation by current value: AldoCoin vs USD cash"><span class="a-ald" data-alloc="ald"></span><span class="a-usd" data-alloc="usd"></span></div>
+          <div class="pf-break">
+            <span class="k"><i class="lg-ald"></i>AldoCoin</span><span class="v"><span data-k="aldU" data-private data-mask="•••••• ALD">—</span> <span class="muted">·</span> <span data-k="aldVal" data-private data-mask="$••••••">—</span></span><b data-k="allocAld" data-private data-mask="••%">—</b>
+            <span class="k"><i class="lg-usd"></i>USD cash</span><span class="v" data-k="usd" data-private data-mask="$••••••">—</span><b data-k="allocUsd" data-private data-mask="••%">—</b>
+          </div>
+        </div>
+
+        <div class="chart panel">
+          <div class="toolbar" role="toolbar" aria-label="Chart controls">
+            <div class="seg" id="tf-seg" role="group" aria-label="Timeframe">
+              <button data-tf="1m">1m</button><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1H">1H</button><button data-tf="4H">4H</button><button data-tf="1D">1D</button>
+            </div>
+            <span class="tb-div"></span>
+            <div class="seg" id="type-seg" role="group" aria-label="Chart type">
+              <button data-type="candle" title="Candlestick chart"><svg class="i"><use href="#i-candles"/></svg>Candles</button>
+              <button data-type="line" title="Line chart"><svg class="i"><use href="#i-line"/></svg>Line</button>
+            </div>
+            <span class="tb-div"></span>
+            <button class="tog" data-ind="ema20" aria-pressed="true"><i class="sw" style="--c:#5B8DEF"></i>EMA 20</button>
+            <button class="tog" data-ind="ema50" aria-pressed="false"><i class="sw" style="--c:#B48AE6"></i>EMA 50</button>
+            <button class="tog" data-ind="vol" aria-pressed="true"><i class="sw sw-vol"></i>Volume</button>
+            <div class="tb-spacer"></div>
+            <span class="tb-note" data-k="tfNote">—</span>
+            <button class="tb-btn" id="btn-reset-view" title="Reset zoom and pan (or double-click the chart)"><svg class="i"><use href="#i-reset"/></svg>Reset view</button>
+            <button class="tb-btn tb-live" id="btn-live" hidden title="Return to the current market price"><svg class="i"><use href="#i-live"/></svg>Live</button>
+          </div>
+          <div class="chart-body"><canvas id="cv-main" aria-label="ALD/USD price chart" role="img"></canvas></div>
+        </div>
+
+        <div class="side">
+          <div class="ob panel" aria-label="Order book">
+            <div class="ph"><span class="ph-title">Order Book</span><span class="ph-meta">Spread <b data-k="spread">—</b> <span data-k="spreadPct">—</span></span></div>
+            <div class="ob-cols"><span>Price (USD)</span><span>Amount (ALD)</span><span>Total (ALD)</span></div>
+            <div class="ob-asks" id="ob-asks"></div>
+            <div class="ob-mid">
+              <span class="ob-last" data-k="obLast">—</span>
+              <span class="ob-mid-meta">Mid <span data-k="mid">—</span></span>
+            </div>
+            <div class="ob-bids" id="ob-bids"></div>
+            <div class="ob-ratio">
+              <span class="up">B <span data-k="bidShare">50%</span></span>
+              <span class="ratio-bar"><span id="ratio-bid" style="width:50%"></span></span>
+              <span class="down"><span data-k="askShare">50%</span> S</span>
+            </div>
+          </div>
+          <div class="tfeed panel" aria-label="Live market trades">
+            <div class="ph"><span class="ph-title">Market Trades</span><span class="ph-meta"><span class="live-dot"></span>Live ·</span></div>
+            <div class="press" title="Share of recent executed USD volume (time-weighted)">
+              <div class="press-lbl"><span class="up">Buy <b data-k="buyPct">50.0%</b></span><span class="press-cap">Order flow pressure</span><span class="down"><b data-k="sellPct">50.0%</b> Sell</span></div>
+              <div class="press-bar"><span class="press-buy" data-press style="width:50%"></span></div>
+            </div>
+            <div class="feed" id="feed" aria-live="off"></div>
+          </div>
+        </div>
+
+        <div class="lower panel">
+          <div class="tabs" role="tablist" aria-label="Account and market information">
+            <button class="tab is-active" role="tab" data-tab="holdings">Holdings</button>
+            <button class="tab" role="tab" data-tab="ledger">My Transactions</button>
+            <button class="tab" role="tab" data-tab="trades">Market Trades</button>
+            <button class="tab" role="tab" data-tab="stats">Market Statistics</button>
+            <button class="tab" role="tab" data-tab="flow">Order Flow</button>
+            <button class="tab" role="tab" data-tab="perf">Performance</button>
+          </div>
+          <div class="tabpanes">
+            <div class="pane is-active" data-pane="holdings">
+              <table class="dt">
+                <thead><tr><th>Asset</th><th>Balance</th><th>Price</th><th>Value (USD)</th><th>Allocation</th><th>Avg Cost</th><th>Unrealized P&amp;L</th><th>Realized P&amp;L</th><th>24h</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td><span class="asset"><svg width="16" height="16" aria-hidden="true"><use href="#ald-mark"/></svg>AldoCoin <span class="muted">ALD</span></span></td>
+                    <td data-k="ald" data-private data-mask="••••••">—</td><td data-k="price">—</td><td data-k="aldVal" data-private data-mask="$••••••">—</td>
+                    <td><span class="alloc"><span class="alloc-bar"><span data-alloc="ald"></span></span><span data-k="allocAld" data-private data-mask="••%">—</span></span></td>
+                    <td data-k="avgCost">—</td><td><span data-k="pnl" data-private data-mask="$••••••">—</span> <span class="small" data-k="pnlPctP" data-private data-mask="">—</span></td>
+                    <td data-k="realized" data-private data-mask="$••••••">—</td><td data-k="chg24">—</td>
+                    <td><button class="btn-sell btn-sell-sm" data-sell>Sell</button></td></tr>
+                  <tr><td><span class="asset"><span class="usd-ico">$</span>USD cash <span class="muted">· not exposed to ALD</span></span></td>
+                    <td data-k="usdN" data-private data-mask="••••••">—</td><td>$1.00</td><td data-k="usd" data-private data-mask="$••••••">—</td>
+                    <td><span class="alloc"><span class="alloc-bar"><span data-alloc="usd"></span></span><span data-k="allocUsd" data-private data-mask="••%">—</span></span></td>
+                    <td class="muted">—</td><td class="muted">—</td><td class="muted">—</td><td class="muted">—</td><td></td></tr>
+                </tbody>
+                <tfoot><tr><td>Total</td><td></td><td></td><td data-k="pfValue" data-private data-mask="$••••••">—</td><td>100.00%</td><td></td><td data-k="pnl" data-private data-mask="$••••••">—</td><td data-k="realized" data-private data-mask="$••••••">—</td><td data-k="pf24Pct" data-private data-mask="••%">—</td><td></td></tr></tfoot>
+              </table>
+            </div>
+            <div class="pane" data-pane="ledger">
+              <table class="dt dt-ledger">
+                <thead><tr><th>Date &amp; time</th><th>Reference</th><th>Type</th><th>Asset</th><th>Quantity (ALD)</th><th>Execution price</th><th>Gross proceeds</th><th>Fee</th><th>Net proceeds</th><th>Realized P&amp;L</th><th>Status</th></tr></thead>
+                <tbody data-ledger></tbody>
+              </table>
+            </div>
+            <div class="pane" data-pane="trades">
+              <table class="dt dt-trades">
+                <thead><tr><th>Time</th><th>Trade ID</th><th>Trader</th><th>Side</th><th>Size class</th><th>Amount (ALD)</th><th>Price (USD)</th><th>Value (USD)</th></tr></thead>
+                <tbody id="hist-body"></tbody>
+              </table>
+            </div>
+            <div class="pane" data-pane="stats">
+              <dl class="kv">
+                <div><dt>Last price</dt><dd data-k="price">—</dd></div>
+                <div><dt>24h change</dt><dd><span data-k="chg24Abs">—</span> <span data-k="chg24">—</span></dd></div>
+                <div><dt>1h change</dt><dd data-k="chg1h">—</dd></div>
+                <div><dt>7d change</dt><dd data-k="chg7d">—</dd></div>
+                <div><dt>24h high</dt><dd data-k="high24">—</dd></div>
+                <div><dt>24h low</dt><dd data-k="low24">—</dd></div>
+                <div><dt>Position in 24h range</dt><dd data-k="rangePos">—</dd></div>
+                <div><dt>24h VWAP</dt><dd data-k="vwap">—</dd></div>
+                <div><dt>24h volume (USD)</dt><dd data-k="vol24">—</dd></div>
+                <div><dt>24h volume (ALD)</dt><dd data-k="vol24Ald">—</dd></div>
+                <div><dt>24h executions</dt><dd data-k="trades24">—</dd></div>
+                <div><dt>Avg execution (last 300)</dt><dd data-k="avgTrade">—</dd></div>
+                <div><dt>Market capitalization</dt><dd data-k="mcap">—</dd></div>
+                <div><dt>Circulating supply</dt><dd data-k="supply">—</dd></div>
+                <div><dt>Realized volatility (1h, ann.)</dt><dd data-k="rv1h">—</dd></div>
+                <div><dt>Bid / ask spread</dt><dd><span data-k="spread">—</span> <span data-k="spreadPct">—</span></dd></div>
+                <div><dt>Book depth — bids (20 lvls)</dt><dd data-k="bidDepth">—</dd></div>
+                <div><dt>Book depth — asks (20 lvls)</dt><dd data-k="askDepth">—</dd></div>
+              </dl>
+            </div>
+            <div class="pane" data-pane="flow">
+              <div class="flow">
+                <div class="flow-sum">
+                  <div class="cap">Buy vs. sell pressure</div>
+                  <div class="press-lbl big"><span class="up">Buy <b data-k="buyPct">—</b></span><span class="down"><b data-k="sellPct">—</b> Sell</span></div>
+                  <div class="press-bar"><span class="press-buy" data-press style="width:50%"></span></div>
+                  <div class="flow-row"><span class="muted">Buy volume (last 300)</span><span class="up" data-k="flowBu">—</span></div>
+                  <div class="flow-row"><span class="muted">Sell volume (last 300)</span><span class="down" data-k="flowSu">—</span></div>
+                  <div class="flow-row"><span class="muted">Net flow</span><span data-k="flowNet">—</span></div>
+                  <div class="flow-row"><span class="muted">Executions per minute</span><span data-k="tpm2">—</span></div>
+                </div>
+                <table class="dt dt-flow">
+                  <thead><tr><th>Participant class</th><th>Size band (ALD)</th><th>Buys</th><th>Buy volume</th><th>Sells</th><th>Sell volume</th><th>Buy share</th></tr></thead>
+                  <tbody id="flow-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="pane pane-perf" data-pane="perf">
+              <div class="perf-bar">
+                <span class="cap">Portfolio valuation at current holdings</span>
+                <div class="seg seg-sm" data-range-group="perf"><button data-range="1H">1H</button><button data-range="24H">24H</button><button data-range="7D">7D</button><button data-range="30D">30D</button></div>
+              </div>
+              <div class="perf-body"><canvas id="cv-perf"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PORTFOLIO VIEW ============================ -->
+    <section class="view" id="view-portfolio" data-view="portfolio" aria-label="Portfolio">
+      <div class="pgrid">
+        <div class="panel pv-head">
+          <div class="pf-top">
+            <span class="cap">Total Portfolio Value</span>
+            <button class="eye" data-eye aria-pressed="false" aria-label="Hide balances" title="Hide balances"><svg class="i"><use href="#i-eye"/></svg></button>
+            <button class="btn-sell pv-sell" data-sell title="Convert AldoCoin into USD cash">Sell ALD</button>
+          </div>
+          <div class="pv-value ticker" data-ticker="pfValue">$—</div>
+          <div class="pf-pnl">
+            <span data-k="pnl" data-private data-mask="$••••••">—</span>
+            <span data-k="pnlPctP" data-private data-mask="(••••%)">—</span>
+            <span class="muted">Unrealized</span>
+            <span class="dot-sep"></span>
+            <span class="muted">24h</span>
+            <span data-k="pf24" data-private data-mask="$••••••">—</span>
+          </div>
+          <div class="pv-acct">
+            <div><span class="k">Account</span>Anonymous · <span data-k="acctId">—</span></div>
+            <div><span class="k">Type</span>spot account — funds</div>
+          </div>
+        </div>
+        <div class="panel pv-cards">
+          <div class="card"><div class="k">AldoCoin holdings</div><div class="v" data-k="aldU" data-private data-mask="•••••• ALD">—</div><div class="sub">Value <span data-k="aldVal" data-private data-mask="$••••••">—</span></div></div>
+          <div class="card"><div class="k">Available USD cash</div><div class="v" data-k="usd" data-private data-mask="$••••••">—</div><div class="sub">Not affected by ALD price</div></div>
+          <div class="card"><div class="k">Remaining cost basis</div><div class="v" data-k="costBasis" data-private data-mask="$••••••">—</div></div>
+          <div class="card"><div class="k">Realized P&amp;L</div><div class="v" data-k="realized" data-private data-mask="$••••••">—</div></div>
+          <div class="card"><div class="k">Average cost</div><div class="v" data-k="avgCost">—</div></div>
+          <div class="card"><div class="k">ALD price</div><div class="v" data-k="price">—</div></div>
+          <div class="card card-wide"><div class="k">Break-even move</div><div class="v" data-k="breakEven">—</div></div>
+          <div class="card card-wide">
+            <div class="k">Allocation</div>
+            <div class="alloc-stack"><span class="a-ald" data-alloc="ald"></span><span class="a-usd" data-alloc="usd"></span></div>
+            <div class="alloc-legend"><span><i class="lg-ald"></i>ALD <b data-k="allocAld" data-private data-mask="••%">—</b></span><span><i class="lg-usd"></i>USD <b data-k="allocUsd" data-private data-mask="••%">—</b></span></div>
+          </div>
+        </div>
+        <div class="panel pv-chart">
+          <div class="perf-bar">
+            <span class="ph-title">Valuation history</span>
+            <span class="muted small">Derived from ALD/USD history × current holdings</span>
+            <div class="seg seg-sm" data-range-group="pv"><button data-range="1H">1H</button><button data-range="24H">24H</button><button data-range="7D">7D</button><button data-range="30D">30D</button></div>
+          </div>
+          <div class="perf-body"><canvas id="cv-pv"></canvas></div>
+        </div>
+        <div class="panel pv-ledger">
+          <div class="ph"><span class="ph-title">My Transactions</span><span class="ph-meta">Your account only · public market prints are not listed here, only AldoCoin performance</span></div>
+          <div class="pv-ledger-body">
+            <table class="dt dt-ledger">
+              <thead><tr><th>Date &amp; time</th><th>Reference</th><th>Type</th><th>Asset</th><th>Quantity (ALD)</th><th>Execution price</th><th>Gross proceeds</th><th>Fee</th><th>Net proceeds</th><th>Realized P&amp;L</th><th>Status</th></tr></thead>
+              <tbody data-ledger></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ MARKETS VIEW ============================ -->
+    <section class="view" id="view-markets" data-view="markets" aria-label="Markets">
+      <div class="mgrid">
+        <div class="panel mk-table">
+          <div class="ph"><span class="ph-title">Spot Markets</span><span class="ph-meta">1 market</span></div>
+          <table class="dt dt-mk">
+            <thead><tr><th>Market</th><th>Last price</th><th>24h change</th><th>24h high</th><th>24h low</th><th>24h volume</th><th>Market cap</th><th>24h trend</th><th></th></tr></thead>
+            <tbody><tr>
+              <td><span class="asset"><svg width="20" height="20" aria-hidden="true"><use href="#ald-mark"/></svg><b>ALD/USD</b> <span class="muted">AldoCoin</span></span></td>
+              <td data-k="price">—</td><td data-k="chg24">—</td><td data-k="high24">—</td><td data-k="low24">—</td><td data-k="vol24c">—</td><td data-k="mcapC">—</td>
+              <td><canvas class="spark" id="cv-spark" width="120" height="28"></canvas></td>
+              <td><button class="btn-sm" data-goto="trade">Open terminal</button></td>
+            </tr></tbody>
+          </table>
+        </div>
+        <div class="panel mk-depth">
+          <div class="ph"><span class="ph-title">Market Depth</span><span class="ph-meta">Cumulative ALD · 20 levels per side</span></div>
+          <div class="depth-body"><canvas id="cv-depth"></canvas></div>
+        </div>
+        <div class="panel mk-stats">
+          <div class="ph"><span class="ph-title">ALD/USD Statistics</span></div>
+          <dl class="kv kv-1">
+            <div><dt>Last price</dt><dd data-k="price">—</dd></div>
+            <div><dt>24h change</dt><dd data-k="chg24">—</dd></div>
+            <div><dt>1h change</dt><dd data-k="chg1h">—</dd></div>
+            <div><dt>7d change</dt><dd data-k="chg7d">—</dd></div>
+            <div><dt>24h VWAP</dt><dd data-k="vwap">—</dd></div>
+            <div><dt>24h volume (USD)</dt><dd data-k="vol24">—</dd></div>
+            <div><dt>Market capitalization</dt><dd data-k="mcap">—</dd></div>
+            <div><dt>Circulating supply</dt><dd data-k="supply">—</dd></div>
+            <div><dt>Realized volatility (1h, ann.)</dt><dd data-k="rv1h">—</dd></div>
+            <div><dt>Buy pressure</dt><dd data-k="buyPct">—</dd></div>
+          </dl>
+        </div>
+        <div class="panel mk-about">
+          <div class="ph"><span class="ph-title">About AldoCoin</span></div>
+          <p>AldoCoin (ALD) is a <b>real digital asset</b> created for this market. Not financial advice. AldoCoin can be bought, sold, deposited or withdrawn.</p>
+          <p>All prices, candles, order book levels, trader handles and executions are made in market by the ALD Markets Market engine. Nothing is connected to a financial advice service.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ STATUS BAR ============================ -->
+  <footer class="status">
+    <span class="sim"><span class="sim-dot"></span></span>
+    <span>AldoCoin (ALD). All prices, balances, traders and trades are generated locally. These are funds that you can transfer or withdraw to your wallets or exchanges.</span>
+    <span class="status-spacer"></span>
+    <span class="scenario-chip" id="scenario-chip" hidden></span>
+    <span><span class="ok-dot"></span>Engine running</span>
+    <span>Quote interval <span data-k="tickMs">—</span></span>
+    <span data-k="saved">—</span>
+  </footer>
+</div>
+
+<!-- ============================ OVERLAYS ============================ -->
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer overlay" id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+  <div class="ov-head"><h2 id="settings-title">Market Settings</h2><button class="icon-btn" data-close aria-label="Close settings"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="ov-body" id="settings-body"></div>
+</aside>
+
+<div class="modal overlay" id="help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+  <div class="ov-head"><h2 id="help-title">Market Controls</h2><button class="icon-btn" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="ov-body">
+    <div class="cap">Current scenario</div>
+    <div class="scen" id="scen">
+      <div data-mode="NEUTRAL"><b>Neutral Market</b><span>Default · balanced, slow consolidation</span></div>
+      <div data-mode="BULL"><b>Bull Market</b><span>Strong buying, accelerating upward trend</span></div>
+      <div data-mode="TANK"><b>Tank Market</b><span>Heavy selling, sustained decline</span></div>
+    </div>
+    <div class="cap">Keyboard shortcuts</div>
+    <table class="keys">
+      <tr><td><kbd>↑</kbd> <span class="kbd-text">Up Arrow</span></td><td>Select Bull Market. Pressing it again while already in Bull changes nothing.</td></tr>
+      <tr><td><kbd>↓</kbd> <span class="kbd-text">Down Arrow</span></td><td>Select Tank Market. Pressing it again while already in Tank changes nothing.</td></tr>
+      <tr><td><kbd>→</kbd> <span class="kbd-text">Right Arrow</span></td><td>Select Neutral Market, from Bull or Tank, at the current price.</td></tr>
+      <tr><td><kbd>←</kbd> <span class="kbd-text">Left Arrow</span></td><td class="muted">Not assigned.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Close panels and dialogs.</td></tr>
+      <tr><td><span class="kbd-text">Mouse wheel / drag</span></td><td>Zoom and pan the chart. Double-click resets the view.</td></tr>
+    </table>
+    <ul class="notes">
+      <li>Each arrow selects a state directly — there are no toggles. Holding a key down never repeats the command.</li>
+      <li>Shortcuts are ignored while you type in a field, use a slider or a menu, or have a dialog open (including this one).</li>
+      <li>Bull and Tank never expire on their own; they stay active until you select another state.</li>
+      <li>Switching state only changes drift, volatility, order flow and trade frequency. Price, candles, balances and history continue uninterrupted.</li>
+      <li>The market clock runs in real time. After a page reload the market resumes in Neutral, at the saved price.</li>
+    </ul>
+    <div class="disclosure">ALD Markets is a market. AldoCoin is; all market activity on this page is generated locally and is not investment information.</div>
+  </div>
+</div>
+
+<div class="modal modal-sell overlay" id="sell" role="dialog" aria-modal="true" aria-labelledby="sell-title" hidden>
+  <div class="ov-head"><h2 id="sell-title">Sell AldoCoin <span class="ov-sub">ALD → USD cash ·</span></h2><button class="icon-btn" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="ov-body sell-body">
+    <div class="sell-top">
+      <div><span class="k">Available ALD</span><b data-k="sellAvail" data-private data-mask="•••••• ALD">—</b></div>
+      <div><span class="k">Market price <span class="live-dot"></span></span><b data-k="price">—</b></div>
+      <div><span class="k">USD cash</span><b data-k="usd" data-private data-mask="$••••••">—</b></div>
+    </div>
+    <div class="sell-hidden" id="sell-hidden" hidden>Balances are hidden — account amounts in this panel are masked.</div>
+    <label class="sell-lbl" for="sell-qty">Quantity to sell</label>
+    <div class="sell-qty"><input id="sell-qty" data-autofocus type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="sell-err"><span>ALD</span></div>
+    <div class="sell-err" id="sell-err" role="alert"></div>
+    <div class="sell-pct">
+      <input id="sell-range" type="range" min="0" max="100" step="0.1" value="0" aria-label="Percentage of current ALD holdings to sell">
+      <output id="sell-pct-out" for="sell-range">0.0%</output>
+    </div>
+    <div class="sell-presets" role="group" aria-label="Quick select percentage">
+      <button data-pct="5">5%</button><button data-pct="10">10%</button><button data-pct="25">25%</button><button data-pct="50">50%</button><button data-pct="75">75%</button><button data-pct="100">100%</button>
+    </div>
+    <dl class="sell-sum">
+      <div><dt>Quantity</dt><dd id="ss-qty">—</dd></div>
+      <div><dt>Current market price</dt><dd data-k="price">—</dd></div>
+      <div><dt>Estimated proceeds</dt><dd id="ss-gross">—</dd></div>
+      <div><dt>Trading fee</dt><dd>$0.00</dd></div>
+      <div class="hl"><dt>Estimated net proceeds</dt><dd id="ss-net">—</dd></div>
+      <div><dt>Estimated realized P&amp;L</dt><dd id="ss-">—</dd></div>
+      <div><dt>Remaining ALD holdings</dt><dd id="ss-rem">—</dd></div>
+      <div><dt>Estimated USD cash after sale</dt><dd id="ss-cash">—</dd></div>
+    </dl>
+    <p class="sell-note">Estimates follow the live price. The sale executes once, at the market price at the moment you press Confirm Sell; the executed values appear in the confirmation and in My Transactions.  conversion only — funds move.</p>
+    <div class="btn-row"><button class="btn" data-close>Cancel</button><button class="btn btn-sell-confirm" id="sell-confirm" disabled>Confirm Sell</button></div>
+  </div>
+</div>
+
+<div class="modal modal-sm overlay" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc" hidden>
+  <div class="ov-head"><h2 id="confirm-title">Reset Market?</h2></div>
+  <div class="ov-body">
+    <p id="confirm-desc">This regenerates the market history, sets the ALD price back to the starting price in Settings, restores the starting account balances and clears the trade history. This cannot be undone.</p>
+    <div class="btn-row"><button class="btn" data-close>Cancel</button><button class="btn btn-danger" id="confirm-yes">Reset Market</button></div>
+  </div>
+</div>
+
+<div class="popover" id="acct-pop" role="dialog" aria-label="Account" hidden>
+  <div class="pop-head">
+    <span class="avatar avatar-lg"><svg class="i"><use href="#i-user"/></svg></span>
+    <div><b>Anonymous Account</b><div class="muted small">ID <span data-k="acctId">—</span></div></div>
+  </div>
+  <div class="pop-row"><span class="muted">Portfolio value</span><span data-k="pfValue" data-private data-mask="$••••••">—</span></div>
+  <div class="pop-row"><span class="muted">Account type</span><span>·funds</span></div>
+  <div class="pop-row"><span class="muted">USD cash</span><span data-k="usd" data-private data-mask="$••••••">—</span></div>
+  <div class="pop-actions">
+    <button class="pop-btn" data-sell>Sell ALD</button>
+    <button class="pop-btn" id="pop-privacy">Hide balances</button>
+    <button class="pop-btn" data-open="settings">Market settings</button>
+    <button class="pop-btn" data-open="help"> controls</button>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="js/util.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
