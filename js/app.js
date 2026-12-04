@@ -215,7 +215,7 @@
       '<span class="val">' + U.usd(tr.value) + '</span>' +
       '<span class="l2">' + U.num(tr.qty, 2) + ' ALD <span class="at">@</span> ' + U.num(tr.price, dp) + '</span>' +
       '<span class="time">' + ago(tr.t, Date.now()) + '</span>';
-    d.title = (tr.side > 0 ? 'Bought ' : 'Sold ') + U.num(tr.qty, 2) + ' ALD at $' + U.num(tr.price, dp) + ' · ' + U.hms(tr.t) + ' — simulated execution ' + tr.id;
+    d.title = (tr.side > 0 ? 'Bought ' : 'Sold ') + U.num(tr.qty, 2) + ' ALD at $' + U.num(tr.price, dp) + ' · ' + U.hms(tr.t) + ' —  execution ' + tr.id;
     d._t = tr.t;
     d._time = d.lastChild;
     return d;
@@ -311,7 +311,7 @@
     set('avgCost', a.ald > 0 ? '$' + U.price(a.avgCost) : '—');
     set('costBasis', U.usd(pf.cost));
     const canSell = a.ald > 0;
-    for (const b of sellBtns) if (b.disabled === canSell) { b.disabled = !canSell; b.title = canSell ? 'Convert AldoCoin into simulated USD cash' : 'No ALD available to sell'; }
+    for (const b of sellBtns) if (b.disabled === canSell) { b.disabled = !canSell; b.title = canSell ? 'Convert AldoCoin into  USD cash' : 'No ALD available to sell'; }
     if (openId === 'sell') renderSell();
     set('breakEven', a.avgCost > 0 && a.ald > 0 ? U.pct((a.avgCost / p - 1) * 100) : '—', a.avgCost > 0 && a.ald > 0 ? U.dirClass(-(a.avgCost / p - 1)) : '');
     set('allocAld', U.num(pf.allocAld, 2) + '%');
@@ -352,7 +352,7 @@
       drawSpark($('#cv-spark'), s15.slice(-96).map((c) => c.c));
     }
     const now = performance.now();
-    if (now - lastTitle > 1000) { lastTitle = now; document.title = '$' + ps + ' ALD/USD · ALD Markets (Simulated)'; }
+    if (now - lastTitle > 1000) { lastTitle = now; document.title = '$' + ps + ' ALD/USD · ALD Markets ()'; }
   }
 
   function renderFlow(fs) {
@@ -564,7 +564,7 @@
     const L = eng.ledger;
     let html = '';
     if (!L.length) {
-      html = '<tr><td class="empty" colspan="11">No transactions yet. Sales of ALD from your simulated account appear here, with the values they executed at.</td></tr>';
+      html = '<tr><td class="empty" colspan="11">No transactions yet. Sales of ALD from your  account appear here, with the values they executed at.</td></tr>';
     } else {
       const m = (s, mask) => (privacy ? '<span class="masked">' + (mask || '••••••') + '</span>' : s);
       for (const x of L) {
@@ -719,14 +719,14 @@
 
   /* ======================= settings panel ======================= */
   const FORM = [
-    { title: 'Starting account', note: 'Used when the simulation is reset. Your current balances only change if you press Apply.', fields: [
+    { title: 'Starting account', note: 'Used when the  is reset. Your current balances only change if you press Apply.', fields: [
       { k: 'startHoldings', label: 'ALD holdings', type: 'num', step: 'any', apply: 'account' },
       { k: 'startUsd', label: 'USD cash', type: 'num', step: 'any', apply: 'account' },
       { k: 'avgCost', label: 'Average cost basis', hint: 'USD per ALD — drives unrealized P&L', type: 'num', step: 'any', apply: 'account' }
     ], computed: true, applyBtn: true },
     { title: 'Market', fields: [
       { k: 'supply', label: 'Circulating supply', hint: 'ALD — market cap = price × supply', type: 'num', step: '1' },
-      { k: 'startPrice', label: 'Starting ALD price', hint: 'Requires a reset — used when the simulation is reset', type: 'num', step: 'any' }
+      { k: 'startPrice', label: 'Starting ALD price', hint: 'Requires a reset — used when the is reset', type: 'num', step: 'any' }
     ] },
     { title: 'Market behaviour', note: 'Applies live without interrupting the market.', fields: [
       { k: 'neutralVol', label: 'Neutral volatility', type: 'range', min: 0.25, max: 2.5, step: 0.05 },
@@ -763,7 +763,7 @@
       if (sec.applyBtn) html += '<div class="btn-row" style="margin-top:10px"><button class="btn" id="btn-apply-acct">Apply to current account</button></div>';
       html += '</section>';
     }
-    html += '<section class="set-sec"><div class="cap">Reset</div><p class="set-note">Regenerates the market from the starting price and restores the starting account. Asks for confirmation.</p><button class="btn btn-danger" id="btn-reset-sim">Reset simulation…</button></section>';
+    html += '<section class="set-sec"><div class="cap">Reset</div><p class="set-note">Regenerates the market from the starting price and restores the starting account. Asks for confirmation.</p><button class="btn btn-danger" id="btn-reset-sim">Reset …</button></section>';
     host.innerHTML = html;
     fillSettings();
     for (const sec of FORM) for (const f of sec.fields) {
@@ -800,7 +800,7 @@
       if (f.type === 'range') el.nextElementSibling.textContent = U.num(v, 2) + '×';
       else el.value = v;
       if (f.apply === 'account') updateComputed();
-      if (k === 'startPrice') toast('Starting price saved. It takes effect when the simulation is reset.');
+      if (k === 'startPrice') toast('Starting price saved. It takes effect when the is reset.');
     } else if (f.type === 'select') {
       if (k === 'chartType') { settings.chartType = el.value; chart.setType(el.value); syncToolbar(); }
       else if (k === 'defaultTf') { settings.defaultTf = el.value; chart.setTf(el.value); syncToolbar(); }
@@ -822,7 +822,7 @@
     lastPfVal = null;
     saveSession();
     fillSettings();
-    toast('Simulation reset. Market restarted at $' + U.price(eng.price) + ' in Neutral Market.');
+    toast('reset. Market restarted at $' + U.price(eng.price) + ' in Neutral Market.');
   });
 
   /* ======================= boot ======================= */
@@ -840,5 +840,5 @@
   clockTick();
   updateUI();
   if (restored) toast('Previous session restored at $' + U.price(eng.price) + ' — ' + MODE_LABEL[eng.mode] + '.');
-  else if (backedUp || scenarioChanged) toast('New simulated demo scenario started — synthetic history from 3 Nov 2026.', ['Your earlier saved simulation was kept separately in this browser and has not been changed.'], 7000);
+  else if (backedUp || scenarioChanged) toast('New  demo scenario started — synthetic history from 3 Nov 2026.', ['Your earlier saved was kept separately in this browser and has not been changed.'], 7000);
 })();
