@@ -227,7 +227,7 @@
       ctx.fillStyle = C.bg;
       ctx.fillRect(0, 0, w, h);
 
-      // ---- watermark (persistent simulation designation)
+      // ---- watermark (persistent  designation)
       ctx.save();
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = 'rgba(241,244,248,0.03)';
@@ -236,7 +236,7 @@
       ctx.fillStyle = 'rgba(200,169,106,0.17)';
       ctx.font = '600 11px ' + FAM;
       if ('letterSpacing' in ctx) ctx.letterSpacing = '3px';
-      ctx.fillText('SIMULATED MARKET  ·  ' + this.tf.toUpperCase(), plotW / 2, (top + bot) / 2 + 24);
+      ctx.fillText(' MARKET  ·  ' + this.tf.toUpperCase(), plotW / 2, (top + bot) / 2 + 24);
       ctx.restore();
 
       // ---- price grid
